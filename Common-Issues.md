@@ -1,29 +1,27 @@
-# Common issues
-
-## oscillatord not finding ubloxcfg.so of liboscillator-disciplining.so
+# oscillatord not finding ubloxcfg.so of liboscillator-disciplining.so
 
 - Either it is not installed on the server → install the library
 - Or oscillatord is not able to find the dynamic library when startting
   - call oscillatord with Environnement variable LD_LIBRARY_PATH=<path_to_libraries.so> (usually something like /usr/local/lib or /usr/local/lib64)
 
 
-## Factory Parameters VS. User Parameters
+# Factory Parameters VS. User Parameters
 
 Check oscillator_factory_settings is always set to true  to use factory parameters and false to use user parameters
 
-## Cmake build
+# Cmake build
 
 CMake not finding a library when doing cmake .. → call cmake with environnement variable PKG_CONFIG_PATH=<path_to_library’s_pc file> (check where the library has installed its pc file when doing sudo make insstall)
 
 
-## EXTTS not found
+# EXTTS not found
 
 - 10:12:53 ERROR PTP_EXTTS_REQUEST enable
 - 10:12:53 ERROR Could not enable ART internal pps external events
   - PTP Clock passed in config file is not the one of the card
 
  
-## EEPROM Filled with corrupt data: How to reset
+# EEPROM Filled with corrupt data: How to reset
 
 If EEPROM has been corrupted, minipod will be able to handle it and use factory  parameters hardcoded in the program, but it cannot assume that coarse value set in mRO50 is the factory one.
 
@@ -78,7 +76,7 @@ sudo make install
 ```
 Now there are 2 solutions to reset EEPROM data, depending on wether the server has access to the EEPROM file (depends on the driver version used)
 
-### EEPROM file can be accessed on system → art_eeprom_format
+## EEPROM file can be accessed on system → art_eeprom_format
 
 art_eeprom_format is a tool used in production to write manufacturing data and initialize disciplining parameters to factory data.
 
@@ -142,7 +140,7 @@ home :: art/oscillatord/build ‹70d00e8*› » sudo ./utils/art_disciplining_ma
 
 Factory values should exactly look like this, the only value that may change is the coarse_equilibrium_factory fetched from mRO50 of the card
 
-### EEPROM file cannot be accessed on system → art_disciplining-manager
+## EEPROM file cannot be accessed on system → art_disciplining-manager
 
 - :warning: First perform a power cycle of server so that mro50 resets its coarse value to factory
 
